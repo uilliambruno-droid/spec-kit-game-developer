@@ -1,0 +1,15 @@
+# Ignore game project artifacts created by the skills
+.game/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build output and dependencies
+node_modules/
+dist/
+build/
+*.zip
