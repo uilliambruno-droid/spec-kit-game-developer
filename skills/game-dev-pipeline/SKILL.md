@@ -1,7 +1,7 @@
 ---
 name: game-dev-pipeline
 description: Runs a game project through gated spec-first phases.
-version: 0.1.0
+version: 0.2.1
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -38,8 +38,8 @@ Read `.game/state.md`.
 | Spec | Every acceptance criterion observable, non-goals listed | `game-brief-spec` |
 | Clarify | No open question left that would change architecture, art, or scope | `game-brief-spec` |
 | Plan | Riskiest unknown built first, one-way dependencies, budget set | `game-plan-tasks` |
-| Tasks | Every task is one playable slice with acceptance and Keep | `game-plan-tasks` |
-| Implement / Play / Tune | One change, one prompt, one report, evidence declared | `game-iteration-brief` |
+| Tasks | Every task is one playable slice with acceptance, and a `Keep` list when the adapter requires one | `game-plan-tasks` |
+| Implement / Play / Tune | One change, one prompt, one preliminary report, measured by `test` | `game-iteration-brief` |
 | Diagnose | Cause located with the concrete value that produces it | `game-playtest-diagnose` |
 | Converge | Adapter checklist all PASS, evidence bound to the submitted version | `game-delivery-check` |
 
@@ -55,10 +55,15 @@ Read `.game/state.md`.
    the prompt and the report.
 6. Gates are proportional to risk. A logo change does not need the full evidence set;
    a combat loop does.
-7. The implementer receives no code and no internal identifier.
-8. Anything that must not change is written down as `Keep`.
-9. Scope is answered against the declared target, never against enthusiasm.
-10. When fine adjustments stop changing perception, propose a structural change.
+7. The adapter decides what the implementer may receive. Code, function names, and line
+   numbers are allowed when the adapter permits them and a precise location shortens the
+   work; internal identifiers stay out when the adapter asks for plain language.
+8. A `Keep` list is written when the adapter or the project asks for one; without it, say
+   what must stay intact in one sentence rather than skipping the intent.
+9. An iteration closes on the playtest followed by the closed report, never on the
+   implementer's report alone.
+10. Scope is answered against the declared target, never against enthusiasm.
+11. When fine adjustments stop changing perception, propose a structural change.
 
 ## State file
 
@@ -79,7 +84,7 @@ definition of done. The method does not change.
 |---|---|
 | An idea turned into a plan | `game-brief-spec`, then `game-plan-tasks` |
 | The next prompt | `game-iteration-brief`, and require saved state |
-| "What changed?" | `game-iteration-brief`, on the evidence available |
+| "What changed?" | `game-iteration-brief`, preliminary until `test` measured it |
 | A bug or a bad-looking build | `game-playtest-diagnose` first, then the brief |
 | "Are we done?" | `game-delivery-check` |
 | "Where are we?" | Read `state.md`, report, propose the next command |

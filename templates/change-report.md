@@ -1,5 +1,8 @@
 # Change report — <iteration n>
 
+**State: preliminary, not yet verified** — replace with `verified`, `partial`, or
+`failed` once the playtest has run. A preliminary report is a claim, not a verdict.
+
 ## What changed
 
 What was implemented in response to the prompt. Implementation, not the screenshot.

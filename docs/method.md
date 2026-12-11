@@ -46,9 +46,11 @@ Written for a player, not for a compiler. Contents:
 
 - **Player and fantasy** — who plays, what they feel, why it is fun.
 - **Core loop** — the repeating action, in one sentence, then the beat-by-beat.
-- **Moments** — the specific beats the game must contain (first input, first failure,
-  first win, the ending).
-- **Acceptance criteria** — observable from outside, with a threshold where possible.
+- **Moments** — the specific beats the game must contain: the first input, the first
+  failure, the first win, the ending. A game with no loss state, or no conventional
+  ending, names its own equivalent beats — the first plateau, the first reveal, the
+  point where the player stops.
+- **Acceptance criteria** — observable from outside, with a threshold where one exists.
 - **Non-goals** — what the game deliberately does not do.
 
 ### Acceptance criteria rules
@@ -57,7 +59,7 @@ Written for a player, not for a compiler. Contents:
    criterion; "the jump starts within 100 ms of the key press and reaches apex in
    0.35 s" is.
 2. One criterion, one check.
-3. A threshold wherever a reviewer could disagree.
+3. A threshold, or a reproducible comparison, wherever a reviewer could disagree.
 4. Written before the work, not after it.
 
 ## Phase 3 — Clarify
@@ -81,28 +83,37 @@ A task is a playable slice, not a file change. Each task carries:
 
 - the user-visible behaviour it adds,
 - its acceptance check,
-- what must stay intact (`Keep`),
+- what must stay intact, when the adapter or project asks for a `Keep` list,
 - the evidence type the adapter demands.
 
-Order that works: flow and screens, then core loop, then art, then animation, then
-audio, then UI and polish, then content and balance.
+**Risk sets the order.** The task that answers the biggest unknown comes first. The
+sequence below is the default when nothing is riskier than the rest: flow and screens,
+then core loop, then art, then animation, then audio, then UI and polish, then content
+and balance. When the risk rule and the default order disagree, the risk rule wins and
+the reason is written down.
 
 A task small enough to review in one sitting is the target. When two problems are
 independent, they are two tasks — bundling them makes cause and effect unreadable.
 
 ## Phase 6 — Implement, play, tune
 
-The inner loop. Three artifacts per iteration:
+The inner loop. Per iteration, in this order:
 
 1. **Change prompt** — what the implementer must do. One change, current state with
-   numbers, target, expected result, acceptance threshold, `Keep` list, no code, no
-   internal identifier.
-2. **Change report** — what actually changed, with the base of every claim declared.
-3. **Turn log entry** — the record that lets the next iteration be judged against the
-   last one.
+   whatever numbers exist, the target, the expected result, the acceptance check. What
+   the implementer may not receive — code, internal identifiers — and whether a `Keep`
+   list is mandatory are set by the adapter, not by this method.
+2. **Preliminary report** — what the implementer says changed, with the source of each
+   claim. This is a claim, not a verdict, and it says so in its first line.
+3. **Playtest** — the build is run and the claim is measured. Without this step the
+   iteration is open, whatever the report says.
+4. **Closed report and log entry** — the measured result: verified, partial, or failed,
+   with what remains. Only this closes the iteration. The verdict decides the slice, not
+   the iteration: `verified` closes the slice, while `partial` and `failed` close the
+   iteration and leave the slice open as the next item.
 
-`game-iteration-brief` owns the format. Adapt the labels per adapter; the elements are
-not optional.
+`game-iteration-brief` owns the format of 1, 2 and 4; `game-playtest-diagnose` owns 3.
+Adapt the labels per adapter; the sequence is what keeps the report honest.
 
 ### The evidence ladder
 

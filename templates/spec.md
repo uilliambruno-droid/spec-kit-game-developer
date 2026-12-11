@@ -28,14 +28,14 @@ The beats the game must contain.
 
 ## Acceptance criteria
 
-| # | Criterion | Threshold | How checked |
+| # | Criterion | Threshold or comparison | How checked |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
 
-Rules: observable from outside the game; one check each; a threshold wherever a
-reviewer could disagree; written before the work.
+Rules: observable from outside the game; one check each; a threshold or a reproducible
+comparison wherever a reviewer could disagree; written before the work.
 
 ## Non-goals
 

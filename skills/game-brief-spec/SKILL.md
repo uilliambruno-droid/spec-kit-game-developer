@@ -1,7 +1,7 @@
 ---
 name: game-brief-spec
 description: Turns a game idea into a tested spec and constitution.
-version: 0.1.0
+version: 0.2.0
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -52,7 +52,9 @@ Write for a player, not for a compiler. Template: `templates/spec.md`.
 
 - Player and fantasy.
 - Core loop: the sentence, then the beat-by-beat.
-- Moments the game must contain: first input, first failure, first win, the ending.
+- Moments the game must contain: the first input, the first failure, the first win, the
+  ending — or, for a genre without those, its own beats: the first success, the first
+  plateau, the reveal, the point where the player stops.
 - Acceptance criteria.
 - Non-goals.
 - Open questions, carried into Clarify.
@@ -67,7 +69,8 @@ Write for a player, not for a compiler. Template: `templates/spec.md`.
 | "Good difficulty" | "A first-time player loses the first round and wins by the third attempt" |
 
 Rules: observable from outside the game; one criterion per check; a threshold where a
-reviewer could disagree; written before the work, not after.
+reviewer could disagree and a number exists; written before the work, not after. A
+criterion about feel is a stated comparison the reviewer can repeat, not an adjective.
 
 `lessons`: a criterion that cannot be checked without reading the code is not an
 acceptance criterion.

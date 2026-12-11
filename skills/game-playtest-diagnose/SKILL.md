@@ -1,7 +1,7 @@
 ---
 name: game-playtest-diagnose
 description: Plays the build, measures it, and finds root causes.
-version: 0.1.0
+version: 0.2.2
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -25,8 +25,10 @@ Play the build for real, measure what matters, and fix the cause instead of the 
 1. Open the build, not the screenshot. If a file is attached, use it; if not, look for
    the newest build file before analysing images.
 2. Keep the console open from the start.
-3. Play the sequence: first input, a full core-loop cycle, one failure, one victory, and
-   the transition after each.
+3. Play the sequence the adapter requires. By default: first input, the core loop moving,
+   then one of each outcome the spec names — a win and a loss in a game that has both, or
+   the genre's equivalent (a plateau, a reveal, a timeout, a full round). A game with no
+   loss state is not played to a loss.
 4. Exercise the cutscenes and overlays to the end, with their real duration, camera, and
    accepted input.
 5. Write down measurements as you go.
@@ -80,8 +82,9 @@ Template order, always:
 ## Step 4 — Verify
 
 After the fix ships, re-run the same sequence plus one criterion from the previous
-iteration. Verdict: `verified`, `partial`, or `failed`. Only `verified` closes the
-defect. `partial` names exactly what remains.
+iteration. Verdict: `verified`, `partial`, or `failed`. The closed report ends the
+iteration whatever the verdict; only a `verified` result also closes the defect, and
+`partial` names exactly what remains open.
 
 ## Output
 

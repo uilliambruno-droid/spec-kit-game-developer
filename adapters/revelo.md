@@ -3,6 +3,17 @@
 A paid game-build platform: a reviewing AI implements changes inside the platform, the
 director submits turn by turn, and human review scores each turn and the final delivery.
 
+| Decision | This adapter |
+|---|---|
+| Prompt format | `Goal` / `Do` / `Keep` + acceptance check |
+| `Keep` list | required, not optional |
+| Numbers | required where a value exists |
+| Implementation detail in prompts | forbidden: no code, no internal identifier, no line numbers |
+| Playtest states | first input, a full round, a loss, a win, the ending |
+| Evidence | preview capture, note, saved turn |
+| Who implements | the platform's reviewing AI |
+| Definition of done | below |
+
 ## Iteration prompt format
 
 `Goal` / `Do` / `Keep`, plus an acceptance check. No code, no internal identifier.

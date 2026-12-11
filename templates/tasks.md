@@ -15,12 +15,14 @@ One row per playable slice. A task is a behaviour the player can see, not a file
 - `todo` — not started
 - `doing` — prompt sent, build not returned
 - `review` — build returned, evidence pending
-- `done` — criterion executed and PASS, evidence bound to the version
+- `done` — criterion executed and PASS, evidence bound to the version; the turn log row
+  is `closed`
 - `cut` — removed by a scope decision, with the reason
 
 ## Rules
 
 - One problem per row. Two independent problems are two rows.
 - A row that cannot be reviewed in one sitting is two rows.
-- `Keep` is never empty: something always must not change.
-- Order: flow, loop, art, animation, audio, UI, content, balance.
+- `Keep` is filled when the adapter requires it; otherwise state in one sentence what
+  must stay intact. It is never silently empty.
+- Order follows risk first, then flow, loop, art, animation, audio, UI, content, balance.

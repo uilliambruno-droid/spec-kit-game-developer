@@ -1,7 +1,7 @@
 ---
 name: game-delivery-check
 description: Checks a game build against release gates.
-version: 0.1.0
+version: 0.2.0
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -34,11 +34,12 @@ evidence.
 ## Step 3 — Adapter checklist
 
 Run `templates/checklist.md` with the adapter's items. Each line is PASS or FAIL, never
-"OK". Three items are universal:
+"OK". Three items apply whenever the delivery has them:
 
 ### Language scan
 
-Check every submission field separately, one at a time:
+Required whenever a submission has text fields. Check every field separately, one at a
+time:
 
 1. Is the required language correct for this field?
 2. Is there a word, phrase, or fragment from another language left in it?
@@ -62,7 +63,11 @@ What was delivered matches what was declared at intake, or the difference is sta
 
 ## Step 4 — Verdict
 
-- **Ready** — every gate PASS.
+Before the verdict, one check across the project: every iteration in the turn log is
+`closed`. A `preliminary` row means a change was never measured, and the build carries an
+unverified claim into submission.
+
+- **Ready** — every gate PASS and no open iteration.
 - **Not ready** — list the FAILs with the command that fixes each one.
 - Never partial-submit.
 

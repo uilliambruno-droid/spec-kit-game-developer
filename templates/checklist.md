@@ -6,7 +6,8 @@ Every line is PASS or FAIL. Never "OK", never "probably".
 
 - [ ] Build runs on the target platform from a clean start
 - [ ] Console clean on load and after one full loop
-- [ ] One failure and one victory played through
+- [ ] Every state the spec names has been played: <win and loss, or the genre's own
+      beats — first success, first plateau, timeout, full round>
 - [ ] Every screen reachable and returns correctly
 - [ ] Window resize / resolution behaviour correct
 - [ ] Performance within the declared budget
@@ -15,7 +16,9 @@ Every line is PASS or FAIL. Never "OK", never "probably".
 
 - [ ] Every spec criterion executed on this version, not inspected
 - [ ] Evidence bound to the build id or file name and date
-- [ ] No criterion marked PASS without a measurement
+- [ ] No criterion marked PASS without a measurement, or a stated comparison where no
+      number exists
+- [ ] Every iteration in the turn log is `closed`, none left `preliminary`
 
 ## Submission fields — one scan per field
 

@@ -1,7 +1,7 @@
 ---
 name: game-plan-tasks
 description: Turns a game spec into a technical plan and slices.
-version: 0.1.0
+version: 0.2.0
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
@@ -55,12 +55,16 @@ A task is a playable slice, not a file change. Each one carries:
 | Field | Content |
 |---|---|
 | Behaviour | What the player can do or see that they could not before |
-| Acceptance | One check, observable, with a threshold |
-| Keep | What must stay intact |
+| Acceptance | One check, observable; a threshold where one exists |
+| Keep | What must stay intact, when the adapter requires it |
 | Evidence | What the adapter requires: run, measure, screenshot, recording |
 | Size | One review sitting |
 
 ### Order that works
+
+**Risk sets the order.** Whatever answers the biggest unknown is built first. The list
+below is the default when nothing is riskier than the rest; when the risk rule and the
+list disagree, the risk rule wins and the reason is recorded in `plan.md`.
 
 1. Flow and screens: intro, menu, how to play, settings, level select, pause, ending.
 2. Core loop: the action, the target, the resolution, win and loss.
@@ -74,7 +78,8 @@ A task is a playable slice, not a file change. Each one carries:
 
 1. One problem per iteration. Bundled problems make cause and effect unreadable.
 2. A task that cannot be reviewed in one sitting is two tasks.
-3. Every task names what must not change.
+3. Every task states what must not change: a `Keep` list when the adapter asks for one,
+   one sentence when it does not.
 4. No internal identifier in anything that leaves the project for an implementer.
 5. Estimate in iterations, not hours, and say so.
 6. When a task depends on a decision not yet made, that decision is the task.

@@ -32,8 +32,15 @@ language.
 
 1. One change per iteration.
 2. Evidence base declared per claim: notes, inspect, run.
-3. No code and no internal identifier in an implementer prompt.
-4. `Keep` is never empty.
-5. Nothing is marked verified without executing the build.
-6. Gates are proportional to risk.
-7. Platform or engine detail belongs in an adapter, never in the core method.
+3. An iteration closes on the playtest, never on the implementer's report.
+4. No code and no internal identifier in an implementer prompt, unless an adapter
+   explicitly permits them.
+5. What must not change is stated: a `Keep` list when the adapter requires one, one
+   sentence when it does not.
+6. Nothing is marked verified without executing the build.
+7. Gates are proportional to risk.
+8. Risk sets the task order; the default order yields to it.
+9. Platform, engine, or platform-review detail belongs in an adapter, never in the core
+   method. When a core rule is only true on one platform, move it and say why.
+10. A threshold is written where a number exists; feel is judged by a comparison a
+    reviewer can repeat, not by an invented number.
